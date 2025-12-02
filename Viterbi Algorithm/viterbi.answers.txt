@@ -1,0 +1,31 @@
+1. Completeness:
+My program is complete. It has implemented baseline most frequent tagger and viterbi algorithms. It will be executed by below command as asked.
+python Viterbi.py POS.train POS.test
+It calculates wordgiventag bigrams, tag bigrams and tag unigrams and also considers start of statement <s> in them as well. It calculates overall accuracy,
+right predictions of words which were there in test dataset and not in train dataset. 
+
+I have calculated and assigned most frequent tag (NN) to cases where the word occurs in test dataset but, it is not present in train dataset. While caluclating,
+to avoid non-execution of loop, I have given such words : 'UnknownTagForUnknownWord': 0 value.
+
+Furthermore, I have also predicted the words that are present in both in train and test datasets but, we got their tags wrong in baseline and viterbi algorithms.
+Also, I have done add k smoothing in both basline and viterbi algorithms.
+2 & 3. Accuracies:
+
+Baseline accuracy: Accuracy over the test set is 87.2411769637019 %
+Viterbi accuracy: Accuracy over the test set is 88.08785313102523 %
+
+
+
+4. Comments on wrongly predicted data.
+Viterbi:
+1. Word: close --> Wrongly predicted tags and their counts: {'JJ': 3}
+occus 20 times as jj in trainset which is significantly higher but occurs 31 time s as vb so vb significaly overpowers jj tag in testset that is probably why.
+
+2. Word: slump --> Wrongly predicted tags and their counts: {'VB': 1}
+occus 3 (all count for the word and tag) times as nn in training set. But in test set, it has not occured as nn. The train set doesn't have recored that word belonging to another tag and hence.
+
+3. Word: reopen --> Wrongly predicted tags and their counts: {'VBP': 1}
+reopen occurs in train dataset 3 times as VB and 1 times as VBP in test. Again viterbi was never getting this right, as it has never seen it as VBP in train just like case 2.
+
+Comment:
+For other accuracies and wrong predicitons, plz check the cmd o/p.

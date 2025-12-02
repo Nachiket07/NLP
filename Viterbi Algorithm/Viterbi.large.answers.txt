@@ -1,0 +1,13 @@
+1.
+My program is complete, we just have to execute for larger datset as below.
+python3 Viterbi.py POS.train.large POS.test
+
+Rest is same as mentioned in viterbi.answers.txt, implementation doesn't chage for the datasets.
+
+2 & 3.
+Accuracies:
+baseline: Accuracy over the test set is 91.99429960600219 %
+viterbi: Accuracy over the test set is 92.22902171179479 %
+
+4. Improvemnts: Maybe add morphological rules for unseen data (words/tag present in train but, not in test) in test files. eg: word ending ly means ADJ etc.
+Or I could do more than just add one smoothing.
